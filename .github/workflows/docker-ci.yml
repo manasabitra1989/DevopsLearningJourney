@@ -1,9 +1,22 @@
+
 name: docker-ci
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
+    paths:
+      - 'day14-docker-cicd/**'
+      - '.github/workflows/docker-ci.yml'
+
   pull_request:
+    paths:
+      - 'day14-docker-cicd/**'
+      - '.github/workflows/docker-ci.yml'
+
+  workflow_dispatch:
+
+  schedule:
+    - cron: '30 2 * * 1'
 
 permissions:
   contents: read
@@ -14,6 +27,7 @@ env:
 jobs:
   build-test-scan:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -31,13 +45,22 @@ jobs:
         with:
           context: ./day14-docker-cicd
           load: true
+          pull: true
+          no-cache: true
           tags: ${{ env.IMAGE_NAME }}:${{ github.sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+
+      - name: Verify OpenSSL Package Versions
+        run: |
+          docker run --rm \
+            --entrypoint dpkg-query \
+            ${{ env.IMAGE_NAME }}:${{ github.sha }} \
+            -W openssl libssl3t64 openssl-provider-legacy
 
       - name: Smoke Test Health Endpoint
         run: |
-          docker run -d --name api -p 5000:5000 ${{ env.IMAGE_NAME }}:${{ github.sha }}
+          docker run -d --name api -p 5000:5000 \
+            ${{ env.IMAGE_NAME }}:${{ github.sha }}
+
           for i in {1..10}; do
             if curl -fss http://localhost:5000/health; then
               echo "Health check passed!"
@@ -47,6 +70,7 @@ jobs:
             echo "Waiting for app to start..."
             sleep 2
           done
+
           docker logs api
           docker rm -f api
           exit 1
@@ -71,3 +95,4 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           docker push ${{ env.IMAGE_NAME }}:${{ github.sha }}
+
