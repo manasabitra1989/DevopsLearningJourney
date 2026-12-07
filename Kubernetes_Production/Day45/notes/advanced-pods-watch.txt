@@ -1,0 +1,30 @@
+06:06:15 NAME                       READY   STATUS    RESTARTS      AGE
+06:06:15 web-demo-bb4f4b5c9-dh2xh   1/1     Running   1 (30m ago)   45h
+06:06:15 web-demo-bb4f4b5c9-hrj2x   1/1     Running   1 (30m ago)   46h
+06:06:51 web-demo-bb4f4b5c9-8t69s   0/1     Pending   0             0s
+06:06:51 web-demo-bb4f4b5c9-7sr5c   0/1     Pending   0             0s
+06:06:51 web-demo-bb4f4b5c9-7sr5c   0/1     Pending   0             0s
+06:06:51 web-demo-bb4f4b5c9-8t69s   0/1     Pending   0             0s
+06:06:51 web-demo-bb4f4b5c9-7sr5c   0/1     ContainerCreating   0             0s
+06:06:51 web-demo-bb4f4b5c9-8t69s   0/1     ContainerCreating   0             0s
+06:06:54 web-demo-bb4f4b5c9-8t69s   1/1     Running             0             3s
+06:06:54 web-demo-bb4f4b5c9-7sr5c   1/1     Running             0             3s
+06:07:21 web-demo-bb4f4b5c9-47htf   0/1     Pending             0             0s
+06:07:21 web-demo-bb4f4b5c9-47htf   0/1     Pending             0             0s
+06:07:21 web-demo-bb4f4b5c9-47htf   0/1     ContainerCreating   0             0s
+06:07:22 web-demo-bb4f4b5c9-47htf   1/1     Running             0             1s
+06:10:51 web-demo-bb4f4b5c9-47htf   1/1     Terminating         0             3m30s
+06:10:51 web-demo-bb4f4b5c9-47htf   1/1     Terminating         0             3m30s
+06:10:52 web-demo-bb4f4b5c9-47htf   0/1     Completed           0             3m31s
+06:10:52 web-demo-bb4f4b5c9-47htf   0/1     Completed           0             3m31s
+06:10:52 web-demo-bb4f4b5c9-47htf   0/1     Completed           0             3m31s
+06:11:51 web-demo-bb4f4b5c9-8t69s   1/1     Terminating         0             5m
+06:11:51 web-demo-bb4f4b5c9-8t69s   1/1     Terminating         0             5m
+06:11:51 web-demo-bb4f4b5c9-8t69s   0/1     Completed           0             5m
+06:11:52 web-demo-bb4f4b5c9-8t69s   0/1     Completed           0             5m1s
+06:11:52 web-demo-bb4f4b5c9-8t69s   0/1     Completed           0             5m1s
+06:12:51 web-demo-bb4f4b5c9-7sr5c   1/1     Terminating         0             6m
+06:12:51 web-demo-bb4f4b5c9-7sr5c   1/1     Terminating         0             6m
+06:12:51 web-demo-bb4f4b5c9-7sr5c   0/1     Completed           0             6m
+06:12:52 web-demo-bb4f4b5c9-7sr5c   0/1     Completed           0             6m1s
+06:12:52 web-demo-bb4f4b5c9-7sr5c   0/1     Completed           0             6m1s

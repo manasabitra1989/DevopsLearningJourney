@@ -1,0 +1,194 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  count: 3
+  eventTime: null
+  firstTimestamp: "2026-12-07T05:36:33Z"
+  involvedObject:
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    name: web-demo
+    namespace: day45-lab
+    resourceVersion: "411662"
+    uid: 2ffe85f3-135d-4fba-84fd-b44bd4496eeb
+  kind: Event
+  lastTimestamp: "2026-12-07T05:37:03Z"
+  message: 'failed to get cpu utilization: unable to get metrics for resource cpu:
+    unable to fetch metrics from resource metrics API: the server is currently unable
+    to handle the request (get pods.metrics.k8s.io)'
+  metadata:
+    creationTimestamp: "2026-12-07T05:36:33Z"
+    name: web-demo.18eee200a9586573
+    namespace: day45-lab
+    resourceVersion: "433483"
+    uid: 77fde4ff-1645-43aa-b126-b39cea6d12c3
+  reason: FailedGetResourceMetric
+  reportingComponent: horizontal-pod-autoscaler
+  reportingInstance: ""
+  source:
+    component: horizontal-pod-autoscaler
+  type: Warning
+- apiVersion: v1
+  count: 3
+  eventTime: null
+  firstTimestamp: "2026-12-07T05:36:33Z"
+  involvedObject:
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    name: web-demo
+    namespace: day45-lab
+    resourceVersion: "411662"
+    uid: 2ffe85f3-135d-4fba-84fd-b44bd4496eeb
+  kind: Event
+  lastTimestamp: "2026-12-07T05:37:03Z"
+  message: 'invalid metrics (1 invalid out of 1), first error is: failed to get cpu
+    resource metric value: failed to get cpu utilization: unable to get metrics for
+    resource cpu: unable to fetch metrics from resource metrics API: the server is
+    currently unable to handle the request (get pods.metrics.k8s.io)'
+  metadata:
+    creationTimestamp: "2026-12-07T05:36:33Z"
+    name: web-demo.18eee200a9e777a3
+    namespace: day45-lab
+    resourceVersion: "433484"
+    uid: 8f1d5509-fffa-4e99-a2c4-767a2b5bff28
+  reason: FailedComputeMetricsReplicas
+  reportingComponent: horizontal-pod-autoscaler
+  reportingInstance: ""
+  source:
+    component: horizontal-pod-autoscaler
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-07T06:06:51Z"
+  involvedObject:
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    name: web-demo
+    namespace: day45-lab
+    resourceVersion: "433609"
+    uid: 2ffe85f3-135d-4fba-84fd-b44bd4496eeb
+  kind: Event
+  lastTimestamp: "2026-12-07T06:06:51Z"
+  message: 'New size: 4; reason: cpu resource utilization (percentage of request)
+    above target'
+  metadata:
+    creationTimestamp: "2026-12-07T06:06:51Z"
+    name: web-demo.18eee3a7c3642dc5
+    namespace: day45-lab
+    resourceVersion: "435813"
+    uid: 01fd9f23-9db4-45d8-ad3a-6ef0df2e226b
+  reason: SuccessfulRescale
+  reportingComponent: horizontal-pod-autoscaler
+  reportingInstance: ""
+  source:
+    component: horizontal-pod-autoscaler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-07T06:07:21Z"
+  involvedObject:
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    name: web-demo
+    namespace: day45-lab
+    resourceVersion: "435866"
+    uid: 2ffe85f3-135d-4fba-84fd-b44bd4496eeb
+  kind: Event
+  lastTimestamp: "2026-12-07T06:07:21Z"
+  message: 'New size: 5; reason: cpu resource utilization (percentage of request)
+    above target'
+  metadata:
+    creationTimestamp: "2026-12-07T06:07:21Z"
+    name: web-demo.18eee3aec32fc6f8
+    namespace: day45-lab
+    resourceVersion: "435890"
+    uid: 3e98e548-b6de-41e0-86c1-812153827c04
+  reason: SuccessfulRescale
+  reportingComponent: horizontal-pod-autoscaler
+  reportingInstance: ""
+  source:
+    component: horizontal-pod-autoscaler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-07T06:10:51Z"
+  involvedObject:
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    name: web-demo
+    namespace: day45-lab
+    resourceVersion: "436050"
+    uid: 2ffe85f3-135d-4fba-84fd-b44bd4496eeb
+  kind: Event
+  lastTimestamp: "2026-12-07T06:10:51Z"
+  message: 'New size: 4; reason: All metrics below target'
+  metadata:
+    creationTimestamp: "2026-12-07T06:10:51Z"
+    name: web-demo.18eee3dfbb698ba4
+    namespace: day45-lab
+    resourceVersion: "436190"
+    uid: 1b000d64-5544-4abd-8c84-9cba037e5312
+  reason: SuccessfulRescale
+  reportingComponent: horizontal-pod-autoscaler
+  reportingInstance: ""
+  source:
+    component: horizontal-pod-autoscaler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-07T06:11:51Z"
+  involvedObject:
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    name: web-demo
+    namespace: day45-lab
+    resourceVersion: "436227"
+    uid: 2ffe85f3-135d-4fba-84fd-b44bd4496eeb
+  kind: Event
+  lastTimestamp: "2026-12-07T06:11:51Z"
+  message: 'New size: 3; reason: All metrics below target'
+  metadata:
+    creationTimestamp: "2026-12-07T06:11:51Z"
+    name: web-demo.18eee3edb8758cff
+    namespace: day45-lab
+    resourceVersion: "436288"
+    uid: 7a7d6b2c-5523-45bd-9681-330bde5b2950
+  reason: SuccessfulRescale
+  reportingComponent: horizontal-pod-autoscaler
+  reportingInstance: ""
+  source:
+    component: horizontal-pod-autoscaler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-07T06:12:51Z"
+  involvedObject:
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    name: web-demo
+    namespace: day45-lab
+    resourceVersion: "436326"
+    uid: 2ffe85f3-135d-4fba-84fd-b44bd4496eeb
+  kind: Event
+  lastTimestamp: "2026-12-07T06:12:51Z"
+  message: 'New size: 2; reason: All metrics below target'
+  metadata:
+    creationTimestamp: "2026-12-07T06:12:51Z"
+    name: web-demo.18eee3fbb593c6d6
+    namespace: day45-lab
+    resourceVersion: "436386"
+    uid: 2af8c87b-0abd-4aae-80b5-95e66586dd14
+  reason: SuccessfulRescale
+  reportingComponent: horizontal-pod-autoscaler
+  reportingInstance: ""
+  source:
+    component: horizontal-pod-autoscaler
+  type: Normal
+kind: List
+metadata:
+  resourceVersion: ""

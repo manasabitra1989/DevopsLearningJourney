@@ -1,0 +1,128 @@
+
+===== Kubernetes Context =====
+kind-opspulse
+
+===== Kubernetes Version =====
+Client Version: v1.34.11
+Kustomize Version: v5.7.1
+Server Version: v1.34.11
+
+===== Metrics Server =====
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+metrics-server   1/1     1            1           10h
+
+===== Metrics API =====
+NAME                     SERVICE                      AVAILABLE   AGE
+v1beta1.metrics.k8s.io   kube-system/metrics-server   True        10h
+
+===== HPA Status =====
+NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-demo   Deployment/web-demo   cpu: 0%/50%   2         5         2          9h
+
+===== HPA Conditions and Events =====
+Name:                                                  web-demo
+Namespace:                                             day45-lab
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Sat, 05 Dec 2026 08:22:56 +0000
+Reference:                                             Deployment/web-demo
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  0% (0) / 50%
+Min replicas:                                          2
+Max replicas:                                          5
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 2  Period: 30 seconds
+  Scale Down:
+    Stabilization Window: 120 seconds
+    Select Policy: Min
+    Policies:
+      - Type: Pods  Value: 1  Period: 60 seconds
+Deployment pods:    2 current / 2 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooFewReplicas    the desired replica count is less than the minimum replica count
+Events:
+  Type    Reason             Age                  From                       Message
+  ----    ------             ----                 ----                       -------
+  Normal  SuccessfulRescale  46m (x2 over 6h18m)  horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  46m (x2 over 6h17m)  horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  43m                  horizontal-pod-autoscaler  New size: 4; reason: All metrics below target
+  Normal  SuccessfulRescale  42m                  horizontal-pod-autoscaler  New size: 3; reason: All metrics below target
+  Normal  SuccessfulRescale  41m (x2 over 6h11m)  horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+
+===== Deployment Status =====
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+web-demo   2/2     2            2           9h
+
+===== Resource Requests and Limits =====
+{"limits":{"cpu":"300m","memory":"128Mi"},"requests":{"cpu":"100m","memory":"64Mi"}}
+
+===== ReplicaSets =====
+NAME                 DESIRED   CURRENT   READY   AGE
+web-demo-6bc9bd4d4   0         0         0       9h
+web-demo-bb4f4b5c9   2         2         2       9h
+
+===== Pods =====
+NAME                       READY   STATUS    RESTARTS   AGE   IP            NODE                     NOMINATED NODE   READINESS GATES
+web-demo-bb4f4b5c9-dh2xh   1/1     Running   0          9h    10.244.0.16   opspulse-control-plane   <none>           <none>
+web-demo-bb4f4b5c9-hrj2x   1/1     Running   0          9h    10.244.0.15   opspulse-control-plane   <none>           <none>
+
+===== Pod Metrics =====
+NAME                       CPU(cores)   MEMORY(bytes)   
+web-demo-bb4f4b5c9-dh2xh   0m           5Mi             
+web-demo-bb4f4b5c9-hrj2x   0m           4Mi             
+
+===== Node Metrics =====
+NAME                     CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+opspulse-control-plane   358m         8%       1211Mi          31%         
+
+===== Services =====
+NAME       TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+web-demo   ClusterIP   10.96.109.33   <none>        80/TCP    7h
+
+===== EndpointSlices =====
+NAME             ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+web-demo-q7wr5   IPv4          80      10.244.0.16,10.244.0.15   7h
+
+===== Recent Events =====
+LAST SEEN   TYPE     REASON              OBJECT                             MESSAGE
+46m         Normal   Scheduled           pod/web-demo-bb4f4b5c9-4k5t6       Successfully assigned day45-lab/web-demo-bb4f4b5c9-4k5t6 to opspulse-control-plane
+46m         Normal   ScalingReplicaSet   deployment/web-demo                Scaled up replica set web-demo-bb4f4b5c9 from 2 to 4
+46m         Normal   SuccessfulRescale   horizontalpodautoscaler/web-demo   New size: 4; reason: cpu resource utilization (percentage of request) above target
+46m         Normal   SuccessfulCreate    replicaset/web-demo-bb4f4b5c9      Created pod: web-demo-bb4f4b5c9-4k5t6
+46m         Normal   SuccessfulCreate    replicaset/web-demo-bb4f4b5c9      Created pod: web-demo-bb4f4b5c9-n4s4f
+46m         Normal   Scheduled           pod/web-demo-bb4f4b5c9-n4s4f       Successfully assigned day45-lab/web-demo-bb4f4b5c9-n4s4f to opspulse-control-plane
+46m         Normal   Created             pod/web-demo-bb4f4b5c9-n4s4f       Created container: nginx
+46m         Normal   Pulled              pod/web-demo-bb4f4b5c9-4k5t6       Container image "nginx:1.27" already present on machine
+46m         Normal   Created             pod/web-demo-bb4f4b5c9-4k5t6       Created container: nginx
+46m         Normal   Pulled              pod/web-demo-bb4f4b5c9-n4s4f       Container image "nginx:1.27" already present on machine
+46m         Normal   Started             pod/web-demo-bb4f4b5c9-4k5t6       Started container nginx
+46m         Normal   Started             pod/web-demo-bb4f4b5c9-n4s4f       Started container nginx
+46m         Normal   Scheduled           pod/web-demo-bb4f4b5c9-scmhk       Successfully assigned day45-lab/web-demo-bb4f4b5c9-scmhk to opspulse-control-plane
+46m         Normal   SuccessfulRescale   horizontalpodautoscaler/web-demo   New size: 5; reason: cpu resource utilization (percentage of request) above target
+46m         Normal   ScalingReplicaSet   deployment/web-demo                Scaled up replica set web-demo-bb4f4b5c9 from 4 to 5
+46m         Normal   SuccessfulCreate    replicaset/web-demo-bb4f4b5c9      Created pod: web-demo-bb4f4b5c9-scmhk
+46m         Normal   Pulled              pod/web-demo-bb4f4b5c9-scmhk       Container image "nginx:1.27" already present on machine
+46m         Normal   Created             pod/web-demo-bb4f4b5c9-scmhk       Created container: nginx
+46m         Normal   Started             pod/web-demo-bb4f4b5c9-scmhk       Started container nginx
+43m         Normal   SuccessfulRescale   horizontalpodautoscaler/web-demo   New size: 4; reason: All metrics below target
+43m         Normal   SuccessfulDelete    replicaset/web-demo-bb4f4b5c9      Deleted pod: web-demo-bb4f4b5c9-scmhk
+43m         Normal   Killing             pod/web-demo-bb4f4b5c9-scmhk       Stopping container nginx
+43m         Normal   ScalingReplicaSet   deployment/web-demo                Scaled down replica set web-demo-bb4f4b5c9 from 5 to 4
+42m         Normal   SuccessfulDelete    replicaset/web-demo-bb4f4b5c9      Deleted pod: web-demo-bb4f4b5c9-n4s4f
+42m         Normal   Killing             pod/web-demo-bb4f4b5c9-n4s4f       Stopping container nginx
+42m         Normal   SuccessfulRescale   horizontalpodautoscaler/web-demo   New size: 3; reason: All metrics below target
+42m         Normal   ScalingReplicaSet   deployment/web-demo                Scaled down replica set web-demo-bb4f4b5c9 from 4 to 3
+41m         Normal   SuccessfulDelete    replicaset/web-demo-bb4f4b5c9      Deleted pod: web-demo-bb4f4b5c9-4k5t6
+41m         Normal   SuccessfulRescale   horizontalpodautoscaler/web-demo   New size: 2; reason: All metrics below target
+41m         Normal   Killing             pod/web-demo-bb4f4b5c9-4k5t6       Stopping container nginx
+41m         Normal   ScalingReplicaSet   deployment/web-demo                Scaled down replica set web-demo-bb4f4b5c9 from 3 to 2
+
+===== Diagnostics Finished =====

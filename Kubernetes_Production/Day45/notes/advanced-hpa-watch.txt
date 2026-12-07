@@ -1,0 +1,16 @@
+06:06:06 NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+06:06:06 web-demo   Deployment/web-demo   cpu: 0%/50%   2         5         2          45h
+06:06:51 web-demo   Deployment/web-demo   cpu: 180%/50%   2         5         2          45h
+06:07:06 web-demo   Deployment/web-demo   cpu: 300%/50%   2         5         4          45h
+06:07:21 web-demo   Deployment/web-demo   cpu: 300%/50%   2         5         4          45h
+06:07:36 web-demo   Deployment/web-demo   cpu: 150%/50%   2         5         5          45h
+06:08:06 web-demo   Deployment/web-demo   cpu: 120%/50%   2         5         5          45h
+06:08:36 web-demo   Deployment/web-demo   cpu: 119%/50%   2         5         5          45h
+06:08:51 web-demo   Deployment/web-demo   cpu: 52%/50%    2         5         5          45h
+06:09:06 web-demo   Deployment/web-demo   cpu: 0%/50%     2         5         5          45h
+06:10:51 web-demo   Deployment/web-demo   cpu: 0%/50%     2         5         5          45h
+06:11:06 web-demo   Deployment/web-demo   cpu: 0%/50%     2         5         4          45h
+06:11:51 web-demo   Deployment/web-demo   cpu: 0%/50%     2         5         4          45h
+06:12:06 web-demo   Deployment/web-demo   cpu: 0%/50%     2         5         3          45h
+06:12:51 web-demo   Deployment/web-demo   cpu: 0%/50%     2         5         3          45h
+06:13:06 web-demo   Deployment/web-demo   cpu: 0%/50%     2         5         2          45h

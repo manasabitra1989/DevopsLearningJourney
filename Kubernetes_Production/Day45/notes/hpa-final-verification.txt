@@ -1,0 +1,104 @@
+
+===== Kubernetes Context =====
+kind-opspulse
+
+===== Kubernetes Version =====
+Client Version: v1.34.11
+Kustomize Version: v5.7.1
+Server Version: v1.34.11
+
+===== Metrics Server =====
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+metrics-server   1/1     1            1           46h
+
+===== Metrics API =====
+NAME                     SERVICE                      AVAILABLE   AGE
+v1beta1.metrics.k8s.io   kube-system/metrics-server   True        46h
+
+===== HPA Status =====
+NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-demo   Deployment/web-demo   cpu: 0%/50%   2         5         2          45h
+
+===== HPA Conditions and Events =====
+Name:                                                  web-demo
+Namespace:                                             day45-lab
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Sat, 05 Dec 2026 08:22:56 +0000
+Reference:                                             Deployment/web-demo
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  0% (0) / 50%
+Min replicas:                                          2
+Max replicas:                                          5
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 2  Period: 30 seconds
+  Scale Down:
+    Stabilization Window: 120 seconds
+    Select Policy: Min
+    Policies:
+      - Type: Pods  Value: 1  Period: 60 seconds
+Deployment pods:    2 current / 2 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooFewReplicas    the desired replica count is less than the minimum replica count
+Events:
+  Type     Reason                        Age                    From                       Message
+  ----     ------                        ----                   ----                       -------
+  Warning  FailedGetResourceMetric       7m12s (x3 over 7m42s)  horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Warning  FailedComputeMetricsReplicas  7m12s (x3 over 7m42s)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+
+===== Deployment Status =====
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+web-demo   2/2     2            2           46h
+
+===== Resource Requests and Limits =====
+{"limits":{"cpu":"300m","memory":"128Mi"},"requests":{"cpu":"100m","memory":"64Mi"}}
+
+===== ReplicaSets =====
+NAME                 DESIRED   CURRENT   READY   AGE
+web-demo-6bc9bd4d4   0         0         0       46h
+web-demo-bb4f4b5c9   2         2         2       46h
+
+===== Pods =====
+NAME                       READY   STATUS    RESTARTS        AGE   IP            NODE                     NOMINATED NODE   READINESS GATES
+web-demo-bb4f4b5c9-dh2xh   1/1     Running   1 (8m38s ago)   45h   10.244.0.9    opspulse-control-plane   <none>           <none>
+web-demo-bb4f4b5c9-hrj2x   1/1     Running   1 (8m38s ago)   46h   10.244.0.13   opspulse-control-plane   <none>           <none>
+
+===== Pod Metrics =====
+NAME                       CPU(cores)   MEMORY(bytes)   
+web-demo-bb4f4b5c9-dh2xh   0m           7Mi             
+web-demo-bb4f4b5c9-hrj2x   0m           6Mi             
+
+===== Node Metrics =====
+NAME                     CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+opspulse-control-plane   247m         6%       1084Mi          28%         
+
+===== Services =====
+NAME       TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+web-demo   ClusterIP   10.96.109.33   <none>        80/TCP    43h
+
+===== EndpointSlices =====
+NAME             ADDRESSTYPE   PORTS   ENDPOINTS                AGE
+web-demo-q7wr5   IPv4          80      10.244.0.13,10.244.0.9   43h
+
+===== Recent Events =====
+LAST SEEN   TYPE      REASON                         OBJECT                             MESSAGE
+8m15s       Normal    SandboxChanged                 pod/web-demo-bb4f4b5c9-dh2xh       Pod sandbox changed, it will be killed and re-created.
+8m15s       Normal    SandboxChanged                 pod/web-demo-bb4f4b5c9-hrj2x       Pod sandbox changed, it will be killed and re-created.
+8m12s       Normal    Pulled                         pod/web-demo-bb4f4b5c9-dh2xh       Container image "nginx:1.27" already present on machine
+8m11s       Normal    Created                        pod/web-demo-bb4f4b5c9-dh2xh       Created container: nginx
+8m11s       Normal    Pulled                         pod/web-demo-bb4f4b5c9-hrj2x       Container image "nginx:1.27" already present on machine
+8m11s       Normal    Created                        pod/web-demo-bb4f4b5c9-hrj2x       Created container: nginx
+8m10s       Normal    Started                        pod/web-demo-bb4f4b5c9-dh2xh       Started container nginx
+8m10s       Normal    Started                        pod/web-demo-bb4f4b5c9-hrj2x       Started container nginx
+7m14s       Warning   FailedGetResourceMetric        horizontalpodautoscaler/web-demo   failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+7m14s       Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/web-demo   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+
+===== Diagnostics Finished =====
