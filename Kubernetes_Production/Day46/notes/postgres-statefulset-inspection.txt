@@ -1,0 +1,30 @@
+===== OPSPULSE POSTGRESQL STATEFULSET =====
+Wed Dec  9 04:32:26 PM UTC 2026
+===== STATEFULSET =====
+NAME       READY   AGE   CONTAINERS   IMAGES
+postgres   1/1     19d   postgres     postgres:17-alpine
+===== PODS =====
+NAME                           READY   STATUS    RESTARTS      AGE   IP            NODE                     NOMINATED NODE   READINESS GATES
+opspulse-app-c8c486c4c-kskkk   1/1     Running   13 (9h ago)   19d   10.244.0.9    opspulse-control-plane   <none>           <none>
+postgres-0                     1/1     Running   11 (9h ago)   19d   10.244.0.10   opspulse-control-plane   <none>           <none>
+===== SERVICES =====
+NAME           TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+db             ClusterIP   None           <none>        5432/TCP   19d
+opspulse-app   ClusterIP   10.96.18.103   <none>        8080/TCP   19d
+===== PVC =====
+NAME                       STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+postgres-data-postgres-0   Bound    pvc-b368c6c3-ae53-4145-9c58-5145d96b7563   1Gi        RWO            standard       <unset>                 19d
+===== GOVERNING SERVICE =====
+db
+===== VOLUME CLAIM TEMPLATES =====
+[{"apiVersion":"v1","kind":"PersistentVolumeClaim","metadata":{"name":"postgres-data"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"1Gi"}},"storageClassName":"standard","volumeMode":"Filesystem"},"status":{"phase":"Pending"}}]
+===== VOLUME MOUNTS =====
+[{"mountPath":"/var/lib/postgresql/data","name":"postgres-data"}]
+===== PVC RETENTION POLICY =====
+{"whenDeleted":"Retain","whenScaled":"Retain"}
+===== PERSISTENT VOLUME =====
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                               STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-b368c6c3-ae53-4145-9c58-5145d96b7563   1Gi        RWO            Delete           Bound    opspulse/postgres-data-postgres-0   standard       <unset>                          19d
+===== STORAGECLASS =====
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  19d

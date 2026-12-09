@@ -1,0 +1,55 @@
+===== DAY 46 STATEFULSET AND DNS VERIFICATION =====
+Tue Dec  8 10:31:58 AM UTC 2026
+===== STATEFULSET =====
+NAME           READY   AGE
+web-stateful   2/2     29m
+===== POD IDENTITIES =====
+NAME             UID                                    IP            NODE
+dns-client       8ef68c4c-aa2a-4f5a-bd70-419dbebb626a   10.244.0.17   opspulse-control-plane
+web-stateful-0   a8d11b52-4d2b-4cb1-8ffb-a791379c5118   10.244.0.15   opspulse-control-plane
+web-stateful-1   29bce594-ead5-4580-a48d-627549ac9c62   10.244.0.16   opspulse-control-plane
+===== POD OWNERSHIP =====
+POD              OWNER-KIND    OWNER-NAME
+dns-client       <none>        <none>
+web-stateful-0   StatefulSet   web-stateful
+web-stateful-1   StatefulSet   web-stateful
+===== CONTROLLER REVISIONS =====
+NAME                     CONTROLLER                      REVISION   AGE
+web-stateful-bbd7d597b   statefulset.apps/web-stateful   1          29m
+===== ENDPOINTSLICES =====
+NAME                 ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+web-headless-9n4sr   IPv4          80      10.244.0.15,10.244.0.16   4h14m
+===== DNS CONFIGURATION =====
+search day46-lab.svc.cluster.local svc.cluster.local cluster.local
+nameserver 10.96.0.10
+options ndots:5
+===== HEADLESS SERVICE DNS =====
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+
+Name:	web-headless.day46-lab.svc.cluster.local
+Address: 10.244.0.16
+Name:	web-headless.day46-lab.svc.cluster.local
+Address: 10.244.0.15
+
+===== DNS: web-stateful-0.web-headless.day46-lab.svc.cluster.local =====
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	web-stateful-0.web-headless.day46-lab.svc.cluster.local
+Address: 10.244.0.15
+
+
+===== HTTP: web-stateful-0.web-headless.day46-lab.svc.cluster.local =====
+Hello from web-stateful-0
+===== DNS: web-stateful-1.web-headless.day46-lab.svc.cluster.local =====
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+
+Name:	web-stateful-1.web-headless.day46-lab.svc.cluster.local
+Address: 10.244.0.16
+
+===== HTTP: web-stateful-1.web-headless.day46-lab.svc.cluster.local =====
+Hello from web-stateful-1

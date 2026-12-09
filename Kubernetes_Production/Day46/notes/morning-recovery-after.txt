@@ -1,0 +1,14 @@
+===== MORNING RECOVERY VERIFICATION =====
+Wed Dec  9 04:29:57 PM UTC 2026
+NAME                  READY   STATUS    RESTARTS     AGE   IP            NODE                     NOMINATED NODE   READINESS GATES
+dns-client            1/1     Running   0            86s   10.244.0.18   opspulse-control-plane   <none>           <none>
+node-observer-m5ccv   1/1     Running   1 (9h ago)   23h   10.244.0.8    opspulse-control-plane   <none>           <none>
+web-stateful-0        1/1     Running   1 (9h ago)   24h   10.244.0.17   opspulse-control-plane   <none>           <none>
+web-stateful-1        1/1     Running   1 (9h ago)   30h   10.244.0.15   opspulse-control-plane   <none>           <none>
+NAME                            READY   AGE
+statefulset.apps/web-stateful   2/2     30h
+
+NAME                           DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+daemonset.apps/node-observer   1         1         1       1            1           kubernetes.io/os=linux   23h
+Hello from web-stateful-0
+Hello from web-stateful-1

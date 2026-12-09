@@ -1,0 +1,59 @@
+===== DAEMONSET: NO ELIGIBLE NODES =====
+Tue Dec  8 05:05:24 PM UTC 2026
+NAME            DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR              AGE   CONTAINERS   IMAGES         SELECTOR
+node-observer   0         0         0       0            0           kubernetes.io/os=windows   20m   observer     busybox:1.36   app=node-observer
+No resources found in day46-lab namespace.
+Name:           node-observer
+Namespace:      day46-lab
+Selector:       app=node-observer
+Node-Selector:  kubernetes.io/os=windows
+Labels:         app=node-observer
+Annotations:    deprecated.daemonset.template.generation: 2
+Desired Number of Nodes Scheduled: 0
+Current Number of Nodes Scheduled: 0
+Number of Nodes Scheduled with Up-to-date Pods: 0
+Number of Nodes Scheduled with Available Pods: 0
+Number of Nodes Misscheduled: 0
+Pods Status:  0 Running / 0 Waiting / 0 Succeeded / 0 Failed
+Pod Template:
+  Labels:  app=node-observer
+  Containers:
+   observer:
+    Image:      busybox:1.36
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      /bin/sh
+      -c
+      echo "Node observer started"
+      echo "Pod: $POD_NAME"
+      echo "Node: $NODE_NAME"
+      while true; do
+        echo "$(date -u) - Agent healthy on $NODE_NAME"
+        sleep 30
+      done
+      
+    Limits:
+      cpu:     50m
+      memory:  32Mi
+    Requests:
+      cpu:     10m
+      memory:  16Mi
+    Environment:
+      POD_NAME:     (v1:metadata.name)
+      NODE_NAME:    (v1:spec.nodeName)
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  kubernetes.io/os=windows
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age    From                  Message
+  ----    ------            ----   ----                  -------
+  Normal  SuccessfulCreate  20m    daemonset-controller  Created pod: node-observer-shg95
+  Normal  SuccessfulDelete  4m47s  daemonset-controller  Deleted pod: node-observer-shg95
+NAME                       CONTROLLER                      REVISION   AGE
+node-observer-76f577d5bb   daemonset.apps/node-observer    2          4m47s
+node-observer-77948f56bf   daemonset.apps/node-observer    1          20m
+web-stateful-bbd7d597b     statefulset.apps/web-stateful   1          7h3m
+NAME                     STATUS   ROLES           AGE   VERSION    OS
+opspulse-control-plane   Ready    control-plane   18d   v1.34.11   linux

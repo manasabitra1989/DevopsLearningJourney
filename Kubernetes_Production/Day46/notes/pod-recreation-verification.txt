@@ -1,0 +1,44 @@
+===== AFTER POD RECREATION =====
+Tue Dec  8 04:25:56 PM UTC 2026
+===== STATEFULSET =====
+NAME           READY   AGE
+web-stateful   2/2     6h23m
+===== POD IDENTITIES =====
+NAME             UID                                    IP            RESTARTS
+dns-client       3a135ef4-c4f9-465f-983f-9324ccb653f6   10.244.0.18   0
+web-stateful-0   64abafb9-3038-45f6-9926-e1aee1f160c5   10.244.0.19   0
+web-stateful-1   29bce594-ead5-4580-a48d-627549ac9c62   10.244.0.16   0
+===== CONTAINER ID =====
+containerd://4b3762ce570d8d6b6667493aff714fe95940742127ec2221381f5c974419bcde
+===== VOLUME CONTENTS =====
+total 4
+-rw-r--r-- 1 root root 26 Dec  8 16:19 index.html
+===== TEMPORARY DATA CHECK =====
+experiment.txt NOT FOUND
+===== ENDPOINTSLICES =====
+NAME                 ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+web-headless-9n4sr   IPv4          80      10.244.0.16,10.244.0.19   10h
+===== CONTROLLER REVISIONS =====
+NAME                     CONTROLLER                      REVISION   AGE
+web-stateful-bbd7d597b   statefulset.apps/web-stateful   1          6h23m
+===== DNS VERIFICATION =====
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	web-stateful-0.web-headless.day46-lab.svc.cluster.local
+Address: 10.244.0.19
+
+
+===== HTTP VERIFICATION =====
+Hello from web-stateful-0
+===== EVENTS =====
+LAST SEEN   TYPE     REASON             OBJECT                     MESSAGE
+6m33s       Normal   Killing            pod/web-stateful-0         Stopping container nginx
+6m31s       Normal   Scheduled          pod/web-stateful-0         Successfully assigned day46-lab/web-stateful-0 to opspulse-control-plane
+6m31s       Normal   SuccessfulCreate   statefulset/web-stateful   create Pod web-stateful-0 in StatefulSet web-stateful successful
+6m29s       Normal   Pulled             pod/web-stateful-0         Container image "nginx:1.27" already present on machine
+6m29s       Normal   Created            pod/web-stateful-0         Created container: initialize-web
+6m29s       Normal   Started            pod/web-stateful-0         Started container initialize-web
+6m28s       Normal   Pulled             pod/web-stateful-0         Container image "nginx:1.27" already present on machine
+6m28s       Normal   Created            pod/web-stateful-0         Created container: nginx
+6m28s       Normal   Started            pod/web-stateful-0         Started container nginx

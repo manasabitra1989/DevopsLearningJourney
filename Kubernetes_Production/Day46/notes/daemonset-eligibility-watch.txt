@@ -1,0 +1,7 @@
+17:00:25 NAME                  READY   STATUS    RESTARTS   AGE   IP            NODE                     NOMINATED NODE   READINESS GATES
+17:00:25 node-observer-shg95   1/1     Running   0          15m   10.244.0.22   opspulse-control-plane   <none>           <none>
+17:00:38 node-observer-shg95   1/1     Terminating   0          15m   10.244.0.22   opspulse-control-plane   <none>           <none>
+17:00:38 node-observer-shg95   1/1     Terminating   0          15m   10.244.0.22   opspulse-control-plane   <none>           <none>
+17:00:43 node-observer-shg95   0/1     Error         0          16m   10.244.0.22   opspulse-control-plane   <none>           <none>
+17:00:44 node-observer-shg95   0/1     Error         0          16m   10.244.0.22   opspulse-control-plane   <none>           <none>
+17:00:44 node-observer-shg95   0/1     Error         0          16m   10.244.0.22   opspulse-control-plane   <none>           <none>

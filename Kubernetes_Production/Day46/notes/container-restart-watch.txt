@@ -1,0 +1,7 @@
+NAME             READY   STATUS    RESTARTS   AGE    IP            NODE                     NOMINATED NODE   READINESS GATES
+dns-client       1/1     Running   0          139m   10.244.0.18   opspulse-control-plane   <none>           <none>
+web-stateful-0   1/1     Running   0          5h7m   10.244.0.15   opspulse-control-plane   <none>           <none>
+web-stateful-1   1/1     Running   0          5h7m   10.244.0.16   opspulse-control-plane   <none>           <none>
+web-stateful-0   0/1     Completed   0          5h8m   10.244.0.15   opspulse-control-plane   <none>           <none>
+web-stateful-0   0/1     Running     1 (2s ago)   5h8m   10.244.0.15   opspulse-control-plane   <none>           <none>
+web-stateful-0   1/1     Running     1 (3s ago)   5h8m   10.244.0.15   opspulse-control-plane   <none>           <none>

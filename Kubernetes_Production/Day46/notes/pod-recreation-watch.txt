@@ -1,0 +1,15 @@
+16:18:08 NAME             READY   STATUS    RESTARTS      AGE     IP            NODE                     NOMINATED NODE   READINESS GATES
+16:18:08 dns-client       1/1     Running   0             3h27m   10.244.0.18   opspulse-control-plane   <none>           <none>
+16:18:08 web-stateful-0   1/1     Running   1 (67m ago)   6h15m   10.244.0.15   opspulse-control-plane   <none>           <none>
+16:18:08 web-stateful-1   1/1     Running   0             6h15m   10.244.0.16   opspulse-control-plane   <none>           <none>
+16:19:24 web-stateful-0   1/1     Terminating   1 (69m ago)   6h17m   10.244.0.15   opspulse-control-plane   <none>           <none>
+16:19:24 web-stateful-0   1/1     Terminating   1 (69m ago)   6h17m   10.244.0.15   opspulse-control-plane   <none>           <none>
+16:19:26 web-stateful-0   0/1     Completed     1 (69m ago)   6h17m   10.244.0.15   opspulse-control-plane   <none>           <none>
+16:19:26 web-stateful-0   0/1     Completed     1 (69m ago)   6h17m   10.244.0.15   opspulse-control-plane   <none>           <none>
+16:19:26 web-stateful-0   0/1     Completed     1 (69m ago)   6h17m   10.244.0.15   opspulse-control-plane   <none>           <none>
+16:19:26 web-stateful-0   0/1     Pending       0             0s      <none>        <none>                   <none>           <none>
+16:19:26 web-stateful-0   0/1     Pending       0             0s      <none>        opspulse-control-plane   <none>           <none>
+16:19:26 web-stateful-0   0/1     Init:0/1      0             0s      <none>        opspulse-control-plane   <none>           <none>
+16:19:29 web-stateful-0   0/1     PodInitializing   0             3s      10.244.0.19   opspulse-control-plane   <none>           <none>
+16:19:30 web-stateful-0   0/1     Running           0             4s      10.244.0.19   opspulse-control-plane   <none>           <none>
+16:19:31 web-stateful-0   1/1     Running           0             5s      10.244.0.19   opspulse-control-plane   <none>           <none>

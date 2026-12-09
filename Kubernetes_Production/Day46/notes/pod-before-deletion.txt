@@ -1,0 +1,17 @@
+===== BEFORE POD DELETION =====
+Tue Dec  8 04:17:48 PM UTC 2026
+NAME             UID                                    IP            RESTARTS
+dns-client       3a135ef4-c4f9-465f-983f-9324ccb653f6   10.244.0.18   0
+web-stateful-0   a8d11b52-4d2b-4cb1-8ffb-a791379c5118   10.244.0.15   1
+web-stateful-1   29bce594-ead5-4580-a48d-627549ac9c62   10.244.0.16   0
+===== CONTAINER ID =====
+containerd://241f42b5c9774db74348dd73613f2b857dc9f17a578c71545fcf2beab9262de7
+===== VOLUME CONTENTS =====
+total 8
+-rw-r--r-- 1 root root 37 Dec  8 15:08 experiment.txt
+-rw-r--r-- 1 root root 26 Dec  8 10:02 index.html
+===== EXPERIMENT DATA =====
+Day 46 - Original Pod temporary data
+===== ENDPOINTSLICES =====
+NAME                 ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+web-headless-9n4sr   IPv4          80      10.244.0.15,10.244.0.16   10h

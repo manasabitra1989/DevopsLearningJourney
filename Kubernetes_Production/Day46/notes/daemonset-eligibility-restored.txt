@@ -1,0 +1,59 @@
+===== DAEMONSET: NODE ELIGIBILITY RESTORED =====
+Tue Dec  8 05:07:59 PM UTC 2026
+NAMESPACE     NAME            DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE   CONTAINERS    IMAGES                                          SELECTOR
+day46-lab     node-observer   1         1         1       1            1           kubernetes.io/os=linux   23m   observer      busybox:1.36                                    app=node-observer
+kube-system   kindnet         1         1         1       1            1           kubernetes.io/os=linux   18d   kindnet-cni   docker.io/kindest/kindnetd:v20260820-69b56db7   app=kindnet
+kube-system   kube-proxy      1         1         1       1            1           kubernetes.io/os=linux   18d   kube-proxy    registry.k8s.io/kube-proxy:v1.34.11             k8s-app=kube-proxy
+NAME                  UID                                    IP            NODE
+node-observer-m5ccv   78dd3937-8941-41f2-bb31-d2fd2c6f390e   10.244.0.23   opspulse-control-plane
+NAME                       CONTROLLER                      REVISION   AGE
+node-observer-76f577d5bb   daemonset.apps/node-observer    2          7m22s
+node-observer-77948f56bf   daemonset.apps/node-observer    3          23m
+web-stateful-bbd7d597b     statefulset.apps/web-stateful   1          7h5m
+Node observer started
+Pod: node-observer-m5ccv
+Node: opspulse-control-plane
+Tue Dec  8 17:07:29 UTC 2026 - Agent healthy on opspulse-control-plane
+Tue Dec  8 17:07:59 UTC 2026 - Agent healthy on opspulse-control-plane
+LAST SEEN   TYPE     REASON             OBJECT                     MESSAGE
+48m         Normal   Killing            pod/web-stateful-0         Stopping container nginx
+48m         Normal   SuccessfulCreate   statefulset/web-stateful   create Pod web-stateful-0 in StatefulSet web-stateful successful
+48m         Normal   Scheduled          pod/web-stateful-0         Successfully assigned day46-lab/web-stateful-0 to opspulse-control-plane
+48m         Normal   Started            pod/web-stateful-0         Started container initialize-web
+48m         Normal   Created            pod/web-stateful-0         Created container: initialize-web
+48m         Normal   Pulled             pod/web-stateful-0         Container image "nginx:1.27" already present on machine
+48m         Normal   Created            pod/web-stateful-0         Created container: nginx
+48m         Normal   Pulled             pod/web-stateful-0         Container image "nginx:1.27" already present on machine
+48m         Normal   Started            pod/web-stateful-0         Started container nginx
+35m         Normal   Scheduled          pod/web-stateful-2         Successfully assigned day46-lab/web-stateful-2 to opspulse-control-plane
+35m         Normal   SuccessfulCreate   statefulset/web-stateful   create Pod web-stateful-2 in StatefulSet web-stateful successful
+35m         Normal   Started            pod/web-stateful-2         Started container initialize-web
+35m         Normal   Pulled             pod/web-stateful-2         Container image "nginx:1.27" already present on machine
+35m         Normal   Created            pod/web-stateful-2         Created container: initialize-web
+35m         Normal   Pulled             pod/web-stateful-2         Container image "nginx:1.27" already present on machine
+35m         Normal   Created            pod/web-stateful-2         Created container: nginx
+35m         Normal   Started            pod/web-stateful-2         Started container nginx
+35m         Normal   Scheduled          pod/web-stateful-3         Successfully assigned day46-lab/web-stateful-3 to opspulse-control-plane
+35m         Normal   SuccessfulCreate   statefulset/web-stateful   create Pod web-stateful-3 in StatefulSet web-stateful successful
+35m         Normal   Created            pod/web-stateful-3         Created container: initialize-web
+35m         Normal   Started            pod/web-stateful-3         Started container initialize-web
+35m         Normal   Started            pod/web-stateful-3         Started container nginx
+35m         Normal   Created            pod/web-stateful-3         Created container: nginx
+35m         Normal   Pulled             pod/web-stateful-3         Container image "nginx:1.27" already present on machine
+35m         Normal   Pulled             pod/web-stateful-3         Container image "nginx:1.27" already present on machine
+34m         Normal   SuccessfulDelete   statefulset/web-stateful   delete Pod web-stateful-3 in StatefulSet web-stateful successful
+34m         Normal   Killing            pod/web-stateful-3         Stopping container nginx
+34m         Normal   SuccessfulDelete   statefulset/web-stateful   delete Pod web-stateful-2 in StatefulSet web-stateful successful
+34m         Normal   Killing            pod/web-stateful-2         Stopping container nginx
+23m         Normal   SuccessfulCreate   daemonset/node-observer    Created pod: node-observer-shg95
+23m         Normal   Scheduled          pod/node-observer-shg95    Successfully assigned day46-lab/node-observer-shg95 to opspulse-control-plane
+23m         Normal   Created            pod/node-observer-shg95    Created container: observer
+23m         Normal   Pulled             pod/node-observer-shg95    Container image "busybox:1.36" already present on machine
+23m         Normal   Started            pod/node-observer-shg95    Started container observer
+7m22s       Normal   Killing            pod/node-observer-shg95    Stopping container observer
+7m22s       Normal   SuccessfulDelete   daemonset/node-observer    Deleted pod: node-observer-shg95
+36s         Normal   Scheduled          pod/node-observer-m5ccv    Successfully assigned day46-lab/node-observer-m5ccv to opspulse-control-plane
+36s         Normal   SuccessfulCreate   daemonset/node-observer    Created pod: node-observer-m5ccv
+34s         Normal   Created            pod/node-observer-m5ccv    Created container: observer
+34s         Normal   Pulled             pod/node-observer-m5ccv    Container image "busybox:1.36" already present on machine
+32s         Normal   Started            pod/node-observer-m5ccv    Started container observer

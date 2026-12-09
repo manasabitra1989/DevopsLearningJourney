@@ -1,0 +1,11 @@
+===== BEFORE NODE ELIGIBILITY EXPERIMENT =====
+Tue Dec  8 05:00:15 PM UTC 2026
+NAME            DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE   CONTAINERS   IMAGES         SELECTOR
+node-observer   1         1         1       1            1           kubernetes.io/os=linux   15m   observer     busybox:1.36   app=node-observer
+NAME                  UID                                    IP            NODE
+node-observer-shg95   bee70941-93b9-4952-be70-4fc5d2b8dab5   10.244.0.22   opspulse-control-plane
+NAME                       CONTROLLER                      REVISION   AGE
+node-observer-77948f56bf   daemonset.apps/node-observer    1          15m
+web-stateful-bbd7d597b     statefulset.apps/web-stateful   1          6h57m
+NAME                     STATUS   ROLES           AGE   VERSION    OS
+opspulse-control-plane   Ready    control-plane   18d   v1.34.11   linux

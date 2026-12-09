@@ -1,0 +1,68 @@
+===== DAY 46 MORNING RECOVERY =====
+Wed Dec  9 04:27:52 PM UTC 2026
+===== NODE STATUS =====
+NAME                     STATUS   ROLES           AGE   VERSION    INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                       CONTAINER-RUNTIME
+opspulse-control-plane   Ready    control-plane   19d   v1.34.11   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   5.15.146.1-microsoft-standard-WSL2   containerd://2.3.4
+===== LAB PODS =====
+NAME                  READY   STATUS    RESTARTS     AGE   IP            NODE                     NOMINATED NODE   READINESS GATES
+dns-client            0/1     Unknown   0            27h   <none>        opspulse-control-plane   <none>           <none>
+node-observer-m5ccv   1/1     Running   1 (9h ago)   23h   10.244.0.8    opspulse-control-plane   <none>           <none>
+web-stateful-0        1/1     Running   1 (9h ago)   24h   10.244.0.17   opspulse-control-plane   <none>           <none>
+web-stateful-1        1/1     Running   1 (9h ago)   30h   10.244.0.15   opspulse-control-plane   <none>           <none>
+===== DNS CLIENT INSPECTION =====
+Name:             dns-client
+Namespace:        day46-lab
+Priority:         0
+Service Account:  default
+Node:             opspulse-control-plane/172.18.0.2
+Start Time:       Tue, 08 Dec 2026 12:50:29 +0000
+Labels:           app=dns-client
+Annotations:      <none>
+Status:           Failed
+IP:               
+IPs:              <none>
+Containers:
+  busybox:
+    Container ID:  containerd://8b8acd94e907f06a0facdda69269928ad27d4c516dc1b41a4f74bdfdea2bdf4a
+    Image:         busybox:1.36
+    Image ID:      docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      sleep
+      infinity
+    State:          Terminated
+      Reason:       Unknown
+      Exit Code:    255
+      Started:      Tue, 08 Dec 2026 12:50:32 +0000
+      Finished:     Wed, 09 Dec 2026 07:22:07 +0000
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     50m
+      memory:  32Mi
+    Requests:
+      cpu:        10m
+      memory:     16Mi
+    Environment:  <none>
+    Mounts:       <none>
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:                      <none>
+QoS Class:                    Burstable
+Node-Selectors:               <none>
+Tolerations:                  node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                              node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:                       <none>
+===== CONTAINER STATUS =====
+[{"allocatedResources":{"cpu":"10m","memory":"16Mi"},"containerID":"containerd://8b8acd94e907f06a0facdda69269928ad27d4c516dc1b41a4f74bdfdea2bdf4a","image":"docker.io/library/busybox:1.36","imageID":"docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662","lastState":{},"name":"busybox","ready":false,"resources":{"limits":{"cpu":"50m","memory":"32Mi"},"requests":{"cpu":"10m","memory":"16Mi"}},"restartCount":0,"started":false,"state":{"terminated":{"containerID":"containerd://8b8acd94e907f06a0facdda69269928ad27d4c516dc1b41a4f74bdfdea2bdf4a","exitCode":255,"finishedAt":"2026-12-09T07:22:07Z","reason":"Unknown","startedAt":"2026-12-08T12:50:32Z"}},"user":{"linux":{"gid":0,"supplementalGroups":[0,10],"uid":0}}}]
+===== KIND NODE CONTAINER =====
+CONTAINER ID   IMAGE                   COMMAND                  CREATED       STATUS       PORTS                       NAMES
+3fda050835d6   kindest/node:v1.34.11   "/usr/local/bin/entr…"   2 weeks ago   Up 9 hours   127.0.0.1:41177->6443/tcp   opspulse-control-plane
+===== RECENT EVENTS =====
+No resources found

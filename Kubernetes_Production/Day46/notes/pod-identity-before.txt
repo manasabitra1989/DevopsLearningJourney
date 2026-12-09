@@ -1,0 +1,6 @@
+===== ORIGINAL POD IDENTITY =====
+Tue Dec  8 03:07:40 PM UTC 2026
+NAME             UID                                    IP            RESTARTS
+web-stateful-0   a8d11b52-4d2b-4cb1-8ffb-a791379c5118   10.244.0.15   0
+===== ORIGINAL CONTAINER ID =====
+containerd://f30f7418885d382091097cc13e72588d3004df9bad2d22995ac4bdddef62d5b9

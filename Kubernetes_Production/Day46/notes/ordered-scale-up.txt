@@ -1,0 +1,30 @@
+===== STATEFULSET SCALE-UP: 2 TO 4 =====
+Tue Dec  8 04:33:25 PM UTC 2026
+NAME           READY   AGE
+web-stateful   4/4     6h31m
+NAME             UID                                    IP
+web-stateful-0   64abafb9-3038-45f6-9926-e1aee1f160c5   10.244.0.19
+web-stateful-1   29bce594-ead5-4580-a48d-627549ac9c62   10.244.0.16
+web-stateful-2   b5a59d33-46c9-4531-b0e9-958a9737624b   10.244.0.20
+web-stateful-3   6ef02edd-1dc0-4745-9b0d-07c4f34f04f5   10.244.0.21
+NAME                 ADDRESSTYPE   PORTS   ENDPOINTS                                         AGE
+web-headless-9n4sr   IPv4          80      10.244.0.16,10.244.0.19,10.244.0.20 + 1 more...   10h
+NAME                     CONTROLLER                      REVISION   AGE
+web-stateful-bbd7d597b   statefulset.apps/web-stateful   1          6h31m
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+
+Name:	web-headless.day46-lab.svc.cluster.local
+Address: 10.244.0.20
+Name:	web-headless.day46-lab.svc.cluster.local
+Address: 10.244.0.16
+Name:	web-headless.day46-lab.svc.cluster.local
+Address: 10.244.0.21
+Name:	web-headless.day46-lab.svc.cluster.local
+Address: 10.244.0.19
+
+Hello from web-stateful-0
+Hello from web-stateful-1
+Hello from web-stateful-2
+Hello from web-stateful-3

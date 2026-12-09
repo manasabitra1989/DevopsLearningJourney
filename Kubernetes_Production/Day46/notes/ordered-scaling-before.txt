@@ -1,0 +1,9 @@
+===== BEFORE ORDERED SCALING =====
+Tue Dec  8 04:31:31 PM UTC 2026
+NAME           READY   AGE
+web-stateful   2/2     6h29m
+NAME             UID                                    IP
+web-stateful-0   64abafb9-3038-45f6-9926-e1aee1f160c5   10.244.0.19
+web-stateful-1   29bce594-ead5-4580-a48d-627549ac9c62   10.244.0.16
+NAME                 ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+web-headless-9n4sr   IPv4          80      10.244.0.16,10.244.0.19   10h

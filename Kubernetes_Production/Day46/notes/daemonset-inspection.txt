@@ -1,0 +1,71 @@
+===== DAY 46 DAEMONSET INSPECTION =====
+Tue Dec  8 04:45:33 PM UTC 2026
+===== ALL DAEMONSETS =====
+NAMESPACE     NAME            DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE   CONTAINERS    IMAGES                                          SELECTOR
+day46-lab     node-observer   1         1         1       1            1           kubernetes.io/os=linux   51s   observer      busybox:1.36                                    app=node-observer
+kube-system   kindnet         1         1         1       1            1           kubernetes.io/os=linux   18d   kindnet-cni   docker.io/kindest/kindnetd:v20260820-69b56db7   app=kindnet
+kube-system   kube-proxy      1         1         1       1            1           kubernetes.io/os=linux   18d   kube-proxy    registry.k8s.io/kube-proxy:v1.34.11             k8s-app=kube-proxy
+===== NODES =====
+NAME                     STATUS   ROLES           AGE   VERSION    OS      ARCH
+opspulse-control-plane   Ready    control-plane   18d   v1.34.11   linux   amd64
+===== CUSTOM DAEMONSET =====
+Name:           node-observer
+Namespace:      day46-lab
+Selector:       app=node-observer
+Node-Selector:  kubernetes.io/os=linux
+Labels:         app=node-observer
+Annotations:    deprecated.daemonset.template.generation: 1
+Desired Number of Nodes Scheduled: 1
+Current Number of Nodes Scheduled: 1
+Number of Nodes Scheduled with Up-to-date Pods: 1
+Number of Nodes Scheduled with Available Pods: 1
+Number of Nodes Misscheduled: 0
+Pods Status:  1 Running / 0 Waiting / 0 Succeeded / 0 Failed
+Pod Template:
+  Labels:  app=node-observer
+  Containers:
+   observer:
+    Image:      busybox:1.36
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      /bin/sh
+      -c
+      echo "Node observer started"
+      echo "Pod: $POD_NAME"
+      echo "Node: $NODE_NAME"
+      while true; do
+        echo "$(date -u) - Agent healthy on $NODE_NAME"
+        sleep 30
+      done
+      
+    Limits:
+      cpu:     50m
+      memory:  32Mi
+    Requests:
+      cpu:     10m
+      memory:  16Mi
+    Environment:
+      POD_NAME:     (v1:metadata.name)
+      NODE_NAME:    (v1:spec.nodeName)
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  kubernetes.io/os=linux
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age   From                  Message
+  ----    ------            ----  ----                  -------
+  Normal  SuccessfulCreate  51s   daemonset-controller  Created pod: node-observer-shg95
+===== OBSERVER POD PLACEMENT =====
+NAME                  READY   STATUS    RESTARTS   AGE   IP            NODE                     NOMINATED NODE   READINESS GATES
+node-observer-shg95   1/1     Running   0          52s   10.244.0.22   opspulse-control-plane   <none>           <none>
+===== OBSERVER LOGS =====
+Node observer started
+Pod: node-observer-shg95
+Node: opspulse-control-plane
+Tue Dec  8 16:44:46 UTC 2026 - Agent healthy on opspulse-control-plane
+Tue Dec  8 16:45:16 UTC 2026 - Agent healthy on opspulse-control-plane
+===== SYSTEM DAEMONSET PODS =====
+POD                                              OWNER-KIND   OWNER                       NODE
+kindnet-jl2mt                                    DaemonSet    kindnet                     opspulse-control-plane
+kube-proxy-tnv8f                                 DaemonSet    kube-proxy                  opspulse-control-plane

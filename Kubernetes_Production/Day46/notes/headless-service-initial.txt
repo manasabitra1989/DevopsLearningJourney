@@ -1,0 +1,24 @@
+===== DAY 46 NAMESPACE AND HEADLESS SERVICE =====
+Tue Dec  8 06:18:16 AM UTC 2026
+NAME        STATUS   AGE    LABELS
+day46-lab   Active   104s   day=46,environment=lab,kubernetes.io/metadata.name=day46-lab,project=devops-winter-arc
+NAME           TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+web-headless   ClusterIP   None         <none>        80/TCP    54s
+Name:                     web-headless
+Namespace:                day46-lab
+Labels:                   app=web-stateful
+Annotations:              <none>
+Selector:                 app=web-stateful
+Type:                     ClusterIP
+IP Family Policy:         SingleStack
+IP Families:              IPv4
+IP:                       None
+IPs:                      None
+Port:                     http  80/TCP
+TargetPort:               http/TCP
+Endpoints:                
+Session Affinity:         None
+Internal Traffic Policy:  Cluster
+Events:                   <none>
+NAME                 ADDRESSTYPE   PORTS     ENDPOINTS   AGE
+web-headless-9n4sr   IPv4          <unset>   <unset>     54s

@@ -1,0 +1,34 @@
+===== DAY 46 INITIAL ENVIRONMENT =====
+Tue Dec  8 06:13:42 AM UTC 2026
+===== CONTEXT =====
+kind-opspulse
+===== VERSION =====
+Client Version: v1.34.11
+Kustomize Version: v5.7.1
+Server Version: v1.34.11
+===== NODES =====
+NAME                     STATUS   ROLES           AGE   VERSION    INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                       CONTAINER-RUNTIME
+opspulse-control-plane   Ready    control-plane   17d   v1.34.11   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   5.15.146.1-microsoft-standard-WSL2   containerd://2.3.4
+===== DEPLOYMENTS =====
+NAMESPACE            NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+day44                backend                  2/2     2            2           3d16h
+day44                frontend                 2/2     2            2           3d16h
+day45-lab            web-demo                 2/2     2            2           2d22h
+kube-system          coredns                  2/2     2            2           17d
+kube-system          metrics-server           1/1     1            1           2d23h
+local-path-storage   local-path-provisioner   1/1     1            1           17d
+opspulse             opspulse-app             1/1     1            1           17d
+traefik              traefik                  1/1     1            1           3d18h
+===== STATEFULSETS =====
+NAMESPACE   NAME       READY   AGE
+opspulse    postgres   1/1     17d
+===== DAEMONSETS =====
+NAMESPACE     NAME         DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+kube-system   kindnet      1         1         1       1            1           kubernetes.io/os=linux   17d
+kube-system   kube-proxy   1         1         1       1            1           kubernetes.io/os=linux   17d
+===== PERSISTENT VOLUME CLAIMS =====
+NAMESPACE   NAME                       STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+opspulse    postgres-data-postgres-0   Bound    pvc-b368c6c3-ae53-4145-9c58-5145d96b7563   1Gi        RWO            standard       <unset>                 17d
+===== NODE TAINTS =====
+NAME                     TAINTS
+opspulse-control-plane   <none>

@@ -1,0 +1,10 @@
+===== AFTER CONTAINER RESTART =====
+Tue Dec  8 03:11:25 PM UTC 2026
+NAME             UID                                    IP            RESTARTS
+web-stateful-0   a8d11b52-4d2b-4cb1-8ffb-a791379c5118   10.244.0.15   1
+===== NEW CONTAINER ID =====
+containerd://241f42b5c9774db74348dd73613f2b857dc9f17a578c71545fcf2beab9262de7
+===== TEMPORARY DATA VERIFICATION =====
+Day 46 - Original Pod temporary data
+===== HTTP VERIFICATION =====
+Day 46 - Original Pod temporary data

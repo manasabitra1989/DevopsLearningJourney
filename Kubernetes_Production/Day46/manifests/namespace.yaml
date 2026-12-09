@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: day46-lab
+  labels:
+    project: devops-winter-arc
+    day: "46"
+    environment: lab

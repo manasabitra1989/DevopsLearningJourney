@@ -1,0 +1,17 @@
+NAME             READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+web-stateful-0   0/1     Pending   0          0s    <none>   <none>   <none>           <none>
+web-stateful-0   0/1     Pending   0          0s    <none>   opspulse-control-plane   <none>           <none>
+web-stateful-0   0/1     Init:0/1   0          0s    <none>   opspulse-control-plane   <none>           <none>
+web-stateful-0   0/1     PodInitializing   0          2s    10.244.0.15   opspulse-control-plane   <none>           <none>
+web-stateful-0   0/1     Running           0          3s    10.244.0.15   opspulse-control-plane   <none>           <none>
+web-stateful-0   1/1     Running           0          4s    10.244.0.15   opspulse-control-plane   <none>           <none>
+web-stateful-1   0/1     Pending           0          0s    <none>        <none>                   <none>           <none>
+web-stateful-1   0/1     Pending           0          0s    <none>        opspulse-control-plane   <none>           <none>
+web-stateful-1   0/1     Init:0/1          0          0s    <none>        opspulse-control-plane   <none>           <none>
+web-stateful-1   0/1     PodInitializing   0          1s    10.244.0.16   opspulse-control-plane   <none>           <none>
+web-stateful-1   0/1     Running           0          2s    10.244.0.16   opspulse-control-plane   <none>           <none>
+web-stateful-1   1/1     Running           0          3s    10.244.0.16   opspulse-control-plane   <none>           <none>
+dns-client       0/1     Pending           0          0s    <none>        <none>                   <none>           <none>
+dns-client       0/1     Pending           0          0s    <none>        opspulse-control-plane   <none>           <none>
+dns-client       0/1     ContainerCreating   0          0s    <none>        opspulse-control-plane   <none>           <none>
+dns-client       1/1     Running             0          11s   10.244.0.17   opspulse-control-plane   <none>           <none>

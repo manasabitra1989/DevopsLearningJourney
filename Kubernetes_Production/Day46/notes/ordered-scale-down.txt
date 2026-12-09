@@ -1,0 +1,41 @@
+===== STATEFULSET SCALE-DOWN: 4 TO 2 =====
+Tue Dec  8 04:34:15 PM UTC 2026
+NAME           READY   AGE
+web-stateful   2/2     6h31m
+NAME             UID                                    IP
+web-stateful-0   64abafb9-3038-45f6-9926-e1aee1f160c5   10.244.0.19
+web-stateful-1   29bce594-ead5-4580-a48d-627549ac9c62   10.244.0.16
+NAME                 ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+web-headless-9n4sr   IPv4          80      10.244.0.16,10.244.0.19   10h
+NAME                     CONTROLLER                      REVISION   AGE
+web-stateful-bbd7d597b   statefulset.apps/web-stateful   1          6h32m
+LAST SEEN   TYPE     REASON             OBJECT                     MESSAGE
+14m         Normal   Killing            pod/web-stateful-0         Stopping container nginx
+14m         Normal   Scheduled          pod/web-stateful-0         Successfully assigned day46-lab/web-stateful-0 to opspulse-control-plane
+14m         Normal   SuccessfulCreate   statefulset/web-stateful   create Pod web-stateful-0 in StatefulSet web-stateful successful
+14m         Normal   Pulled             pod/web-stateful-0         Container image "nginx:1.27" already present on machine
+14m         Normal   Created            pod/web-stateful-0         Created container: initialize-web
+14m         Normal   Started            pod/web-stateful-0         Started container initialize-web
+14m         Normal   Created            pod/web-stateful-0         Created container: nginx
+14m         Normal   Started            pod/web-stateful-0         Started container nginx
+14m         Normal   Pulled             pod/web-stateful-0         Container image "nginx:1.27" already present on machine
+2m14s       Normal   Scheduled          pod/web-stateful-2         Successfully assigned day46-lab/web-stateful-2 to opspulse-control-plane
+2m15s       Normal   SuccessfulCreate   statefulset/web-stateful   create Pod web-stateful-2 in StatefulSet web-stateful successful
+2m14s       Normal   Pulled             pod/web-stateful-2         Container image "nginx:1.27" already present on machine
+2m14s       Normal   Created            pod/web-stateful-2         Created container: initialize-web
+2m14s       Normal   Started            pod/web-stateful-2         Started container initialize-web
+2m13s       Normal   Started            pod/web-stateful-2         Started container nginx
+2m13s       Normal   Created            pod/web-stateful-2         Created container: nginx
+2m13s       Normal   Pulled             pod/web-stateful-2         Container image "nginx:1.27" already present on machine
+2m10s       Normal   Scheduled          pod/web-stateful-3         Successfully assigned day46-lab/web-stateful-3 to opspulse-control-plane
+2m11s       Normal   SuccessfulCreate   statefulset/web-stateful   create Pod web-stateful-3 in StatefulSet web-stateful successful
+2m10s       Normal   Created            pod/web-stateful-3         Created container: initialize-web
+2m10s       Normal   Pulled             pod/web-stateful-3         Container image "nginx:1.27" already present on machine
+2m10s       Normal   Created            pod/web-stateful-3         Created container: nginx
+2m10s       Normal   Started            pod/web-stateful-3         Started container nginx
+2m10s       Normal   Started            pod/web-stateful-3         Started container initialize-web
+2m10s       Normal   Pulled             pod/web-stateful-3         Container image "nginx:1.27" already present on machine
+39s         Normal   Killing            pod/web-stateful-3         Stopping container nginx
+39s         Normal   SuccessfulDelete   statefulset/web-stateful   delete Pod web-stateful-3 in StatefulSet web-stateful successful
+37s         Normal   Killing            pod/web-stateful-2         Stopping container nginx
+37s         Normal   SuccessfulDelete   statefulset/web-stateful   delete Pod web-stateful-2 in StatefulSet web-stateful successful
